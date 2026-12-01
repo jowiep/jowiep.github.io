@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FernHouse Plant Shop</title>
+<meta name="description" content="FernHouse is an online plant shop. Plant finder, bonsai specialist, care guide, shipping and replacement policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>html{box-sizing:border-box}*,*::before,*::after{box-sizing:inherit}body{margin:0}img{max-width:100%}</style>
+<style>
+/* Layout: single readable column, plant cards in a wrapping grid, policy facts as definition lists */
+:root{
+  --bg:#F2F5F1; --surface:#FFFFFF; --fg:#13261C; --muted:#56685C; --line:#D3DDD4;
+  --accent:#2E7A4C; --accent-soft:#E2EEDF; --tag:#EEF3EC;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1813; --surface:#15221B; --fg:#E4EEE7; --muted:#9DB1A3; --line:#2A3B31;
+  --accent:#72C391; --accent-soft:#1D3326; --tag:#1A2A21; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1813; --surface:#15221B; --fg:#E4EEE7; --muted:#9DB1A3; --line:#2A3B31;
+  --accent:#72C391; --accent-soft:#1D3326; --tag:#1A2A21; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.logo{font:700 22px/1 var(--display);color:var(--fg);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo svg{width:22px;height:22px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:28px;font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0;max-width:65ch}
+.hero{padding-block:44px 32px;display:grid;gap:14px}
+.hero p{color:var(--muted);font-size:19px}
+.hours{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--muted);margin-top:6px}
+.hours strong{color:var(--fg)}
+section{padding-block:36px;border-top:1px solid var(--line);display:grid;gap:18px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.lead{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.price{font-variant-numeric:tabular-nums;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--tag);color:var(--muted);font-size:13px;padding:2px 8px;border-radius:99px}
+.tag.safe{background:var(--accent-soft);color:var(--accent)}
+.card p{font-size:15px;color:var(--muted)}
+.group{display:grid;gap:12px}
+.group h3 span{color:var(--muted);font-weight:500;font-family:var(--body);font-size:15px;margin-left:6px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:18px;display:grid;gap:8px}
+dl{margin:0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 20px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted);min-width:0}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:65ch}
+.care{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M12 22c-.6-5.2.4-9.6 3.4-13.2C17.7 6 20 4.6 22 4c-.5 2.6-1.6 5.4-3.7 7.8-1.9 2.2-4.1 3.5-6.3 4.2zM12 22c-.3-3.6-1.7-6.4-4.2-8.4C6 12.1 3.8 11.3 2 11c.4 2.2 1.4 4.3 3.1 6 1.9 1.9 4.2 3 6.9 3.6z"/></svg>FernHouse</a>
+    <nav aria-label="Sections">
+      <a href="#plant-finder">Plant finder</a>
+      <a href="#bonsai">Bonsai</a>
+      <a href="#care-guide">Care guide</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#replacement-policy">Replacement policy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <span class="eyebrow">Online plant shop</span>
+    <h1>Plants that arrive happy, and help when they don't</h1>
+    <p>FernHouse sells indoor plants, bonsai trees, pots and plant care products online. Every plant is grown by partner nurseries, packed by hand and shipped within the US.</p>
+    <div class="hours">
+      <span><strong>Phone support:</strong> Monday to Friday, 9:00 to 18:00 ET</span>
+      <span><strong>Saturday:</strong> 10:00 to 14:00 ET</span>
+      <span><strong>Sunday:</strong> closed</span>
+    </div>
+  </div>
+
+  <section id="plant-finder" aria-labelledby="pf-h">
+    <span class="eyebrow">Plant finder</span>
+    <h2 id="pf-h">Which plant is right for you?</h2>
+    <p class="lead">The two questions that matter most: how much light the spot gets, and whether pets can reach the plant. All plants ship in a nursery pot. A matching ceramic pot can be added for $15.</p>
+
+    <div class="group">
+      <h3>Low light <span>north-facing rooms, offices, a few feet from a window</span></h3>
+      <div class="grid">
+        <article class="card"><div class="row"><h3>Snake Plant</h3><span class="price">$34</span></div><div class="tags"><span class="tag">Very easy</span><span class="tag">Water every 2 to 3 weeks</span></div><p>Our most forgiving plant. Tall, upright leaves, handles dry air and forgetful watering. Toxic to pets if eaten.</p></article>
+        <article class="card"><div class="row"><h3>ZZ Plant</h3><span class="price">$38</span></div><div class="tags"><span class="tag">Very easy</span><span class="tag">Water every 2 to 3 weeks</span></div><p>Glossy dark leaves, grows slowly, happy in almost any light. Toxic to pets if eaten.</p></article>
+        <article class="card"><div class="row"><h3>Golden Pothos</h3><span class="price">$24</span></div><div class="tags"><span class="tag">Easy</span><span class="tag">Water weekly</span></div><p>Trailing vine for shelves and hanging pots. Tells you when it's thirsty by drooping. Toxic to pets if eaten.</p></article>
+        <article class="card"><div class="row"><h3>Parlor Palm</h3><span class="price">$36</span></div><div class="tags"><span class="tag safe">Pet-safe</span><span class="tag">Easy</span></div><p>Soft, feathery palm that stays compact. The best low-light choice for homes with cats or dogs.</p></article>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Bright, indirect light <span>near a sunny window, but out of direct midday sun</span></h3>
+      <div class="grid">
+        <article class="card"><div class="row"><h3>Monstera Deliciosa</h3><span class="price">$45</span></div><div class="tags"><span class="tag">Easy</span><span class="tag">Water weekly</span></div><p>Our best seller. Big split leaves, grows fast in good light. Leaves are fragile in transit, so it ships with extra padding. Toxic to pets if eaten.</p></article>
+        <article class="card"><div class="row"><h3>Fiddle Leaf Fig</h3><span class="price">$65</span></div><div class="tags"><span class="tag">Medium</span><span class="tag">Water every 7 to 10 days</span></div><p>A statement tree, about 4 ft tall. Likes a fixed spot and doesn't like being moved. Toxic to pets if eaten.</p></article>
+        <article class="card"><div class="row"><h3>Calathea Medallion</h3><span class="price">$32</span></div><div class="tags"><span class="tag safe">Pet-safe</span><span class="tag">Medium</span></div><p>Patterned leaves that fold up at night. Likes humidity and filtered water.</p></article>
+        <article class="card"><div class="row"><h3>Spider Plant</h3><span class="price">$22</span></div><div class="tags"><span class="tag safe">Pet-safe</span><span class="tag">Very easy</span></div><p>Grows baby plants you can repot and gift. Great first plant.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bonsai" aria-labelledby="bonsai-h">
+    <span class="eyebrow">Bonsai</span>
+    <h2 id="bonsai-h">Bonsai trees</h2>
+    <p class="lead">Bonsais are our most special trees, and we choose each one together with you. We don't sell bonsais online. Call us and ask for our bonsai specialist: they help you find the right tree, shape it for you and plan delivery. Gift wrapping and a handwritten note are included.</p>
+  </section>
+
+  <section id="care-guide" aria-labelledby="care-h">
+    <span class="eyebrow">Care guide</span>
+    <h2 id="care-h">Keep your plant happy</h2>
+    <div class="care">
+      <article class="card"><h3>Watering</h3><p>Most indoor plants die from too much water, not too little. Check the top 2 inches of soil with your finger. Water only when it's dry, until water runs out of the drainage hole. Empty the saucer after 15 minutes.</p></article>
+      <article class="card"><h3>Light</h3><p>Low-light plants still need some daylight. Bright, indirect light means a spot near a window where the sun doesn't hit the leaves directly at midday. Turn plants a quarter turn every few weeks so they grow evenly.</p></article>
+      <article class="card"><h3>The first two weeks</h3><p>Plants can look tired after shipping. A yellow leaf or two is normal. Unpack right away, water if the soil is dry, and don't repot for at least two weeks.</p></article>
+      <article class="card"><h3>Repotting</h3><p>Repot in spring when roots come out of the drainage hole, usually every 1 to 2 years. Go up only one pot size, about 2 inches wider.</p></article>
+      <article class="card"><h3>Bonsai care</h3><p>Water when the soil surface feels dry, often every 2 to 3 days. Never let the soil dry out completely. Keep indoor bonsais away from heaters and air vents.</p></article>
+      <article class="card"><h3>Signs of trouble</h3><p>Brown, crispy tips usually mean dry air or underwatering. Yellow, soft leaves usually mean overwatering. Sticky leaves or tiny webs can mean pests. Call us if you're not sure.</p></article>
+    </div>
+  </section>
+
+  <section id="shipping" aria-labelledby="ship-h">
+    <span class="eyebrow">Shipping</span>
+    <h2 id="ship-h">Shipping and order status</h2>
+    <dl>
+      <dt>Where we ship</dt><dd>Within the continental US.</dd>
+      <dt>Processing time</dt><dd>Orders are packed and shipped within 1 to 2 business days.</dd>
+      <dt>Delivery time</dt><dd>Standard shipping takes 3 to 5 business days. Express takes 1 to 2 business days.</dd>
+      <dt>Cost</dt><dd>Standard shipping is free on orders over $75, otherwise $8.95. Express is $19.95.</dd>
+      <dt>Tracking</dt><dd>You get a tracking link by email as soon as your order ships. You can also call us with your order number or the email you ordered with.</dd>
+      <dt>Weather holds</dt><dd>When it's below freezing on the route, we may hold your order for a few days so the plant doesn't get cold damage. We email you if that happens.</dd>
+    </dl>
+  </section>
+
+  <section id="replacement-policy" aria-labelledby="rp-h">
+    <span class="eyebrow">Replacement policy</span>
+    <h2 id="rp-h">If your plant arrives damaged</h2>
+    <p class="lead">Every plant is covered by our arrive-happy promise.</p>
+    <ol>
+      <li>Tell us within 14 days of delivery, by phone or email.</li>
+      <li>We send you an email. Reply to it with a photo of the plant and the box.</li>
+      <li>Choose a free replacement or a full refund. Replacements ship within 2 business days. Refunds go back to your original payment method within 5 business days.</li>
+    </ol>
+    <dl>
+      <dt>What's covered</dt><dd>Broken stems or leaves, plants that arrive wilted, dying or with pests, and broken pots.</dd>
+      <dt>What's not covered</dt><dd>Plants that get damaged after the first 14 days, for example from overwatering. We're still happy to help with care advice.</dd>
+      <dt>Returns</dt><dd>We don't accept returns of healthy plants. Unused pots and accessories can be returned within 30 days.</dd>
+    </dl>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <span class="eyebrow">FAQ</span>
+    <h2 id="faq-h">Common questions</h2>
+    <div class="group">
+      <details><summary>Can I change or cancel my order?</summary><p>Yes, until it ships. Call us with your order number. Once it has shipped, we can't change the address.</p></details>
+      <details><summary>Do you have a physical store?</summary><p>No, FernHouse is online only. Phone support is open Monday to Friday 9:00 to 18:00 ET and Saturday 10:00 to 14:00 ET.</p></details>
+      <details><summary>Which plants are safe for cats and dogs?</summary><p>Parlor Palm, Calathea Medallion and Spider Plant are pet-safe. Snake Plant, ZZ Plant, Pothos, Monstera and Fiddle Leaf Fig are toxic if eaten.</p></details>
+      <details><summary>Can I send a plant as a gift?</summary><p>Yes. Add gift wrapping for $8 and a free handwritten note at checkout. Prices aren't shown on the packing slip.</p></details>
+      <details><summary>Do you offer gift cards?</summary><p>Yes, digital gift cards from $25 to $500, delivered by email.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>FernHouse · Phone support Monday to Friday 9:00 to 18:00 ET, Saturday 10:00 to 14:00 ET</span>
+  <span>FernHouse is a fictional shop created for a product demo.</span>
+</footer>
+</body>
+</html>
